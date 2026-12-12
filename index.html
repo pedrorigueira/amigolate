@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#240f08">
+  <title>amigolate · amigo oculto</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍫%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="palco">
+
+  <header class="marca">
+    <div class="barrinha" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>amigo<span>late</span></h1>
+    <p class="sub">o amigo oculto que derrete segredos só pra você</p>
+  </header>
+
+  <p id="mensagem" class="aviso" role="status" aria-live="polite" hidden></p>
+
+  <section id="evento" class="cartao" hidden>
+    <h2 id="evento-titulo"></h2>
+    <p id="evento-info" class="info"></p>
+  </section>
+
+  <section id="vazio" class="cartao" hidden>
+    <h2>A barra ainda está no forno 🔥</h2>
+    <p>O sorteio ainda não foi publicado. Volte quando o organizador avisar que o amigolate está aberto.</p>
+  </section>
+
+  <section id="entrada" class="cartao">
+    <h2>Abra a sua barra</h2>
+    <p>Use o e-mail e o código secreto que o organizador te mandou. Seu código abre <strong>só a sua barra</strong>, e mais nenhuma.</p>
+    <form id="form" autocomplete="off" novalidate>
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="voce@exemplo.com">
+      <label for="codigo">Seu código secreto</label>
+      <input id="codigo" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX">
+      <button id="entrar" class="primario" type="submit">Abrir minha barra 🍫</button>
+      <div id="derretendo" class="derretendo" hidden></div>
+    </form>
+  </section>
+
+  <section id="resultado" class="cartao" hidden>
+    <p>Psiu, <strong id="oi"></strong>! Cuidado com olhos curiosos por cima do seu ombro 👀</p>
+    <div id="raspadinha" class="raspadinha">
+      <div class="premio">
+        <p>Seu amigo oculto é</p>
+        <h2 id="amigo"></h2>
+        <p id="dica" class="dica"></p>
+      </div>
+      <canvas id="folha" aria-hidden="true"></canvas>
+    </div>
+    <p id="contagem" class="contagem" hidden></p>
+    <p id="ajuda-raspar" class="pequeno">Raspe a folha de chocolate com o dedo (ou o mouse) para revelar.</p>
+    <button id="revelar" class="sec" type="button">Revelar de uma vez</button>
+    <button id="esconder" class="sec" type="button">Esconder e sair</button>
+  </section>
+
+  <footer>
+    O sorteio mora num arquivo cifrado. Sem o seu e-mail e o seu código, ninguém abre — nem o dono do site.
+  </footer>
+</main>
+<script src="amigolate.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

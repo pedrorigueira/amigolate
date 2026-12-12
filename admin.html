@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#240f08">
+  <title>amigolate · cozinha do organizador</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍫%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="palco">
+
+  <header class="marca">
+    <div class="barrinha" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>amigo<span>late</span></h1>
+    <p class="sub">a cozinha do organizador</p>
+  </header>
+
+  <p id="aviso-suporte" class="aviso erro" hidden>Este navegador não tem os recursos de criptografia necessários. Use um Chrome, Firefox, Safari ou Edge atualizado, abrindo o site por https.</p>
+
+  <!-- ===== telas do cofre ===== -->
+  <section id="tela-criar" class="cartao" hidden>
+    <h2>Crie o cofre do organizador 🔐</h2>
+    <p>Tudo o que você digitar aqui (nomes, e-mails, códigos e o resultado do sorteio) fica <strong>só neste navegador</strong>, trancado com uma senha mestra. Nada é enviado para a internet.</p>
+    <form id="form-criar" autocomplete="off">
+      <label for="senha-nova">Senha mestra (mínimo 10 caracteres)</label>
+      <input id="senha-nova" type="password" autocomplete="new-password">
+      <label for="senha-repete">Repita a senha</label>
+      <input id="senha-repete" type="password" autocomplete="new-password">
+      <p class="pequeno">Se você esquecer essa senha, não existe recuperação — é isso que a torna segura.</p>
+      <p id="erro-criar" class="aviso erro" hidden></p>
+      <button class="primario" type="submit">Criar cofre</button>
+      <div id="derretendo-criar" class="derretendo" hidden></div>
+    </form>
+    <p><button type="button" class="link ir-restaurar">Já tenho um arquivo de cofre</button></p>
+  </section>
+
+  <section id="tela-destrancar" class="cartao" hidden>
+    <h2>Destranque o cofre 🔓</h2>
+    <form id="form-destrancar" autocomplete="off">
+      <label for="senha-mestra">Senha mestra</label>
+      <input id="senha-mestra" type="password" autocomplete="current-password">
+      <p id="erro-destrancar" class="aviso erro" hidden></p>
+      <button class="primario" type="submit">Destrancar</button>
+      <div id="derretendo-destrancar" class="derretendo" hidden></div>
+    </form>
+    <p><button type="button" class="link ir-restaurar">Restaurar de um arquivo de cofre</button></p>
+  </section>
+
+  <section id="tela-restaurar" class="cartao" hidden>
+    <h2>Restaurar de um arquivo</h2>
+    <p>Escolha o arquivo <code>amigolate-cofre.json</code> que você baixou antes e digite a senha mestra dele.</p>
+    <form id="form-restaurar" autocomplete="off">
+      <label for="arquivo-cofre">Arquivo do cofre</label>
+      <input id="arquivo-cofre" type="file" accept=".json,application/json">
+      <label for="senha-arquivo">Senha mestra do arquivo</label>
+      <input id="senha-arquivo" type="password" autocomplete="off">
+      <p id="erro-restaurar" class="aviso erro" hidden></p>
+      <button class="primario" type="submit">Restaurar cofre</button>
+      <div id="derretendo-restaurar" class="derretendo" hidden></div>
+    </form>
+    <p><button type="button" class="link" id="voltar-restaurar">Voltar</button></p>
+  </section>
+
+  <!-- ===== painel ===== -->
+  <div id="painel" hidden>
+
+    <div class="topo topo-aberto">
+      <span>🔓 Cofre aberto · tranca sozinho depois de 10 min parado</span>
+      <button id="trancar" class="sec mini" type="button">Trancar agora</button>
+    </div>
+    <p id="aviso-ls" class="aviso atencao" hidden>O navegador bloqueou o armazenamento local (modo anônimo?). Baixe o cofre em “Ferramentas” antes de fechar a aba, senão o trabalho se perde.</p>
+
+    <section class="cartao" id="passo1">
+      <div class="passo"><b>1</b><h2>O evento</h2></div>
+      <label for="titulo">Nome do evento (aparece para todos)</label>
+      <input id="titulo" type="text" maxlength="60">
+      <label for="info">Avisos para a turma (opcional — valor, data da troca, local…)</label>
+      <textarea id="info" maxlength="400"></textarea>
+      <p class="pequeno">Atenção: nome do evento e avisos ficam <strong>públicos</strong> no site. Não coloque nada secreto aqui.</p>
+    </section>
+
+    <section class="cartao" id="passo2">
+      <div class="passo"><b>2</b><h2>A turma</h2></div>
+      <p class="contador" id="contagem-pessoas"></p>
+      <form id="form-pessoa" autocomplete="off">
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" maxlength="50" autocomplete="off">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <label for="dica">Dica de presente (opcional — aparece só para quem tirar essa pessoa)</label>
+        <input id="dica" type="text" maxlength="140" autocomplete="off">
+        <p id="erro-pessoa" class="aviso erro" hidden></p>
+        <button id="btn-add" class="primario" type="submit">Adicionar à turma</button>
+      </form>
+
+      <h3>Ou cole vários de uma vez</h3>
+      <p class="pequeno">Uma pessoa por linha, no formato <code>Nome, e-mail, dica opcional</code>.</p>
+      <textarea id="lote" spellcheck="false" placeholder="Ana Souza, ana@exemplo.com, adora livros de ficção&#10;Bruno Lima, bruno@exemplo.com"></textarea>
+      <p id="erro-lote" class="aviso" hidden></p>
+      <button id="btn-lote" class="sec" type="button">Adicionar todos</button>
+
+      <ul id="lista-pessoas" class="lista"></ul>
+    </section>
+
+    <section class="cartao" id="passo3">
+      <div class="passo"><b>3</b><h2>O sorteio</h2></div>
+      <p>Cada pessoa tira exatamente uma, e cada uma é tirada exatamente uma vez. Ninguém tira a si mesmo.</p>
+      <label class="check"><input id="evitar" type="checkbox"><span>Evitar duplas diretas (A tira B e B tira A). Recomendado: assim ninguém descobre quem o tirou.</span></label>
+      <p id="erro-sorteio" class="aviso erro" hidden></p>
+      <button id="btn-sortear" class="primario" type="button">Sortear e trancar as barras 🍫</button>
+      <div id="progresso" hidden>
+        <p id="progresso-texto" class="pequeno"></p>
+        <div class="derretendo"></div>
+      </div>
+      <button id="btn-refazer" class="sec perigo" type="button" hidden>Refazer o sorteio do zero</button>
+    </section>
+
+    <section class="cartao" id="passo4" hidden>
+      <div class="passo"><b>4</b><h2>Entregue os códigos</h2></div>
+      <p>Mande para cada pessoa o <strong>e-mail + código</strong> dela, de preferência em conversa privada. Os botões já montam a mensagem pronta.</p>
+      <ul id="lista-codigos" class="lista"></ul>
+    </section>
+
+    <section class="cartao" id="passo5" hidden>
+      <div class="passo"><b>5</b><h2>Publique no GitHub</h2></div>
+      <p>Este é o arquivo que vai para o site. Só tem texto cifrado: sem nomes, sem e-mails.</p>
+      <button id="btn-dados" class="primario" type="button">Baixar dados.json</button>
+      <ol class="passos-lista">
+        <li>No seu repositório do GitHub, clique em <strong>Add file → Upload files</strong> e envie o <code>dados.json</code> (ele substitui o antigo).</li>
+        <li>Clique em <strong>Commit changes</strong> e espere cerca de 1 minuto.</li>
+        <li>Abra o site e <strong>teste com o seu próprio e-mail e código</strong>.</li>
+      </ol>
+      <div class="aviso atencao">Nunca suba o arquivo de cofre (<code>amigolate-cofre.json</code>) para o GitHub. Ele é só o seu backup pessoal.</div>
+
+      <div class="spoiler-zona">
+        <h3>Zona de spoiler 🚨</h3>
+        <p class="pequeno">Aqui você vê quem tirou quem. Se você está participando e quer manter a surpresa, não clique.</p>
+        <button id="btn-spoiler" class="sec perigo" type="button">Mostrar quem tirou quem</button>
+        <ul id="lista-spoiler" class="lista" hidden></ul>
+        <button id="btn-esconder-spoiler" class="sec" type="button" hidden>Esconder de novo</button>
+      </div>
+    </section>
+
+    <section class="cartao" id="ferramentas">
+      <h2>Ferramentas</h2>
+      <p>O cofre mora neste navegador. Para trocar de computador ou se proteger de uma limpeza de dados, baixe um backup (ele continua trancado pela sua senha mestra).</p>
+      <button id="btn-backup" class="sec" type="button">Baixar backup do cofre</button>
+      <button id="btn-apagar" class="sec perigo" type="button">Apagar tudo deste navegador</button>
+    </section>
+  </div>
+
+  <footer>Nada aqui sai do seu navegador. Só o dados.json cifrado vai para o GitHub.</footer>
+</main>
+<p id="toast" role="status" aria-live="polite" hidden></p>
+<script src="amigolate.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
